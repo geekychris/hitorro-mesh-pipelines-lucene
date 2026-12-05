@@ -31,7 +31,7 @@ class Jackson2FormatGoldenTest {
     SinkRegistry reg = new SinkRegistry(home);
     try (JobRunner r = new JobRunner(reg)) {
       JobStatus st = r.run(JobSpecYaml.parse(yaml.replace("HOME", home.toString())));
-      StringBuilder sb = new StringBuilder(st.state + " err=" + (st.error == null ? null : st.error.replace(home.toString(), "HOME").replaceAll("@[0-9a-f]{4,}", "@<hash>")));
+      StringBuilder sb = new StringBuilder(st.state + " err=" + (st.error == null ? null : st.error.replace("/private" + home, "HOME").replace(home.toString(), "HOME").replaceAll("@[0-9a-f]{4,}", "@<hash>")));
       for (Map.Entry<String, JobStatus.NodeStatus> e : st.nodes().entrySet()) sb.append(" ").append(e.getKey()).append(":").append(e.getValue().state).append(":").append(e.getValue().rowsIn).append("/").append(e.getValue().rowsOut);
       List<String> rows = new ArrayList<>(); for (JsonNode n : reg.memoryTable("mem")) rows.add(n + " " + types(n)); Collections.sort(rows);
       return sb.append(" mem=").append(rows).toString();
